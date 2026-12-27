@@ -1,0 +1,9 @@
+{
+  "name": "Retro2Roblox Reconstruction Studio",
+  "short_name": "Retro2Roblox",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f5f8",
+  "theme_color": "#171b28",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

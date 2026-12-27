@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171b28"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Retro2Roblox">
+<title>Retro2Roblox Studio · v4.1</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.svg"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">R2</div><div><b>Retro2Roblox</b><small>RECONSTRUCTION STUDIO</small></div></div>
+ <div class="navlabel">WORKSPACE</div>
+ <button class="nav active" data-page="dashboard">▦ &nbsp; Dashboard</button>
+ <button class="nav" data-page="import">▤ &nbsp; ROM Import & Analysis</button>
+ <button class="nav" data-page="extract">▧ &nbsp; Graphics Extractor</button>
+ <button class="nav" data-page="convert">◇ &nbsp; Game Converter</button>
+ <button class="nav" data-page="export">▣ &nbsp; Roblox Export</button>
+ <div class="sidefoot"><i></i> Local processing <small>V4.1</small></div>
+</aside>
+<main>
+<header><div>Workspace <span>/</span> <b id="crumb">Dashboard</b></div><div class="local"><i></i> ROMs remain on this device</div></header>
+
+<section class="page active" id="dashboard">
+ <div class="eyebrow">VERSION 4.0 · NES RECONSTRUCTION</div>
+ <h1>From NES ROM<br><em>to Roblox world.</em></h1>
+ <p class="muted">Inspect cartridge data, extract CHR graphics, and generate a Roblox Studio starter project with a real asset pipeline.</p>
+ <div class="hero-stats"><div><b>01</b><span>Import ROM</span></div><div><b>02</b><span>Extract graphics</span></div><div><b>03</b><span>Build scripts</span></div><div><b>04</b><span>Export project</span></div></div>
+ <div class="cards">
+  <article><div class="tile purple">▤</div><label>ROM ANALYSIS</label><h2>Import & inspect</h2><p>Read the iNES/NES 2.0 header, mapper, PRG, CHR, trainer, and cartridge metadata.</p><button class="primary" data-go="import">Open ROM Analyzer →</button></article>
+  <article><div class="tile green">▧</div><label>GRAPHICS PIPELINE</label><h2>Extract CHR tiles</h2><p>Decode NES 2-bit planar graphics into a previewable sprite sheet and tile data.</p><button class="primary" data-go="extract">Open Graphics Extractor →</button></article>
+  <article><div class="tile blue">◇</div><label>RECONSTRUCTION</label><h2>Generate Roblox project</h2><p>Create Luau scaffolding for classic 2D or modern 3D experiences, with extracted assets.</p><button class="primary" data-go="convert">Open Converter →</button></article>
+ </div>
+ <div class="notice"><b>Honest conversion status</b><p>V4 extracts actual CHR graphics when present and generates a starter Roblox project. It does not yet automatically recover every game's level maps, palettes, sound, or machine-code gameplay. Those parts require mapper-aware and game-specific reconstruction.</p></div>
+</section>
+
+<section class="page" id="import">
+ <div class="eyebrow">STAGE 01</div><h1>ROM Import & Analysis</h1><p class="muted">Select an NES ROM from the iPhone Files app. Files are read locally and are not uploaded.</p>
+ <div class="panel">
+  <label class="drop" id="drop"><input id="romfile" type="file" accept=".nes,application/octet-stream"><span class="upload">↑</span><b>Drop a .nes file here or <u>browse</u></b><small>iNES and NES 2.0 headers · Tap to choose from Files · One game per project</small></label>
+  <div class="fileline"><div><b id="filename">No ROM selected</b><small id="filesize">Waiting for a file</small></div><span id="romstatus" class="pill">WAITING</span></div>
+  <div id="analysis" class="analysis empty">ROM metadata will appear here after import.</div>
+ </div>
+</section>
+
+<section class="page" id="extract">
+ <div class="eyebrow">STAGE 02</div><h1>Graphics Extractor</h1><p class="muted">Decode character graphics stored in the ROM's CHR section.</p>
+ <div class="panel">
+  <div class="rowbetween"><div><h2>CHR tile atlas</h2><p class="muted small">NES tiles are 8 × 8 pixels, decoded from two bit planes.</p></div><span id="chrbadge" class="pill">NO ROM</span></div>
+  <div id="canvaswrap" class="canvaswrap"><div class="empty">Import a ROM with CHR data to preview its extracted tiles.</div></div>
+  <div class="actions"><button class="primary" id="downloadpng" disabled>Download sprite sheet PNG</button><button class="secondary" id="downloadtiles" disabled>Download tile data JSON</button></div>
+  <p class="footnote">This displays raw CHR tile patterns using a neutral grayscale palette. It cannot determine the game's original colors or which tiles form sprites/levels without additional game-specific data.</p>
+ </div>
+</section>
+
+<section class="page" id="convert">
+ <div class="eyebrow">STAGE 03</div><h1>Game Converter</h1><p class="muted">Create a Roblox project starter using the selected ROM's real metadata and extracted graphics.</p>
+ <div class="panel">
+  <label class="fieldlabel" for="gamename">Roblox project name</label><input id="gamename" class="field" placeholder="My NES Recreation" maxlength="48">
+  <label class="fieldlabel">Recreation style</label>
+  <div class="styles">
+   <label class="style selected"><input type="radio" name="style" value="both" checked><b>Both styles</b><small>Classic 2D and modern 3D starter projects.</small></label>
+   <label class="style"><input type="radio" name="style" value="classic"><b>Classic 2D</b><small>Pixel-art inspired presentation.</small></label>
+   <label class="style"><input type="radio" name="style" value="modern"><b>Modern 3D</b><small>3D Roblox environment concept.</small></label>
+  </div>
+  <div class="rowbetween"><div><b>Conversion readiness</b><p id="readiness" class="muted small">Import a ROM to calculate available source data.</p></div><span id="readybadge" class="pill">NOT READY</span></div>
+  <div class="progress"><i id="progressbar"></i></div>
+  <button class="primary" id="generate" disabled>Generate Roblox project files →</button>
+  <p class="footnote">Readiness measures source data available to this prototype, not the chance of a complete or accurate automatic conversion.</p>
+ </div>
+</section>
+
+<section class="page" id="export">
+ <div class="eyebrow">STAGE 04</div><h1>Roblox Export</h1><p class="muted">Download a project ZIP containing Luau scripts, extracted source data, and setup instructions. On iPhone, find it in Files → Downloads.</p>
+ <div class="panel">
+  <div id="exportempty" class="empty">Generate a project first. Your downloadable project packages will appear here.</div>
+  <div id="exportlist"></div>
+ </div>
+ <div class="notice"><b>Roblox Studio setup</b><p>The ZIP contains scripts and asset files. Open Roblox Studio, create a new experience, then follow README_ROBLOX_SETUP.txt. PNG assets must be imported to Roblox Studio and assigned asset IDs before scripts can display them in a published experience.</p></div>
+</section>
+</main>
+</div>
+<div class="mobile-hint" id="mobilehint">Tip: Add Retro2Roblox to your Home Screen for an app-like experience.</div>
+<script src="app.js"></script>
+<script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+</body></html>
